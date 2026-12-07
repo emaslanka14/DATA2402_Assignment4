@@ -2,11 +2,21 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-signals = np.load("data/breathing_signals.npy")     
-subjects = pd.read_csv("data/subject_info.csv")
-
 ### Part a):
+def import_data():
+    """
+    Import the breathing signals and subject information.
+
+    Returns:
+        signals : 2D NumPy array of shape (n_samples, n_subjects)
+        subjects : Pandas DataFrame with subject information
+    """
+    signals = np.load("data/breathing_signals.npy")     
+    subjects = pd.read_csv("data/subject_info.csv")
+    return signals, subjects
+
 def part_a():
+    signals, subjects = import_data()
     t = np.arange(signals.shape[0]) / 40            
 
     # Randomly select three different subjects (column indices)
@@ -35,6 +45,7 @@ def part_a():
 
 ### Part b)
 def part_b():
+    signals, subjects = import_data()
     ages = subjects['age']
 
     fig, axes = plt.subplots(nrows=1, ncols=3, figsize=(18, 5))

@@ -17,6 +17,10 @@ def compute_breathing_rate(signal, fs=40):
     # --- 1. Find local maxima -----------------------------------------
     # A point i is a maximum if:
     # signal[i] > signal[i-1] AND signal[i] > signal[i+1]
+    # signal[1:-1] removes the first and last points, which cannot be maxima
+    # signal [:-2] is the signal shifted left by 1
+    # signal [2:] is the signal shifted right by 1
+
     is_peak = (signal[1:-1] > signal[:-2]) & (signal[1:-1] > signal[2:])
     peaks = np.where(is_peak)[0] + 1
 
@@ -37,3 +41,5 @@ def compute_breathing_rate(signal, fs=40):
     breathing_rate = 60 / avg_duration
 
     return breathing_rate
+
+
