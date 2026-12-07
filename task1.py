@@ -64,9 +64,15 @@ def part_b():
     axes[2].hist(ages, bins=10, color='green')
     axes[2].set_title('Age Distribution - Histogram', fontsize=16)
     axes[2].set_xlabel('Age', fontsize=14)
+    axes[2].set_yticks([5, 10, 15, 20])
     axes[2].set_ylabel('Number of subjects', fontsize=14)
 
     plt.show()
 
 # WRITTEN RESPONSE
 # write your analysis of the age distribution plots here
+
+# The best representation of age distribution is the histogram. The histogram helps 
+# to visualize the shape of the distribution by seeing the number of observations in each
+# age interval. The histogram is also the easiest plot to interpret for someone without 
+# underlying context of the data. 
