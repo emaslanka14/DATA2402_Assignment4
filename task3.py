@@ -69,6 +69,9 @@ def plot_subjects_age_breaths_per_min(subjects):
         raise
 
 
-
 # WRITTEN RESPONSE
 # write your comments on the plot here
+
+# Breathing rate displays a strong negative linear association with age.
+# This is clear from the visible downward slant in the plot. 
+# As age increases, breathing rate decreases.

@@ -63,6 +63,12 @@ def part_b(subjects:pd.DataFrame, verbose: bool = True):
 
     4) Suppose the hospitals want to know if there is any correlation between age and appointment length, or gender and appointment length, so they can make better scheduling forecasts. Measure and print these correlations.
     """
+    # Check if subjects has valid columns
+    required = {"subject_id", "age", "gender"}
+    missing_cols = required - set(subjects.columns)
+    if missing_cols:
+        raise ValueError(f"subjects is missing required columns: {sorted(missing_cols)}")
+    
     results = {}
 
     timeCalc = events.copy()
@@ -140,10 +146,3 @@ def part_b(subjects:pd.DataFrame, verbose: bool = True):
 
     return results
 
-
-
-
-
-
-# WRITTEN RESPONSE
-# write your comments on the plot here
